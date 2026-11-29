@@ -642,29 +642,29 @@ footer {
     .reveal-stage {
         width: 100%;
         max-width: 100%;
+        overflow: hidden;
     }
 
     .reveal-stage .reveal {
         flex: 0 0 100%;
         width: 100%;
+        max-width: 100%;
+        box-sizing: border-box;
     }
 
-    .reveal-stage.wishlist-open {
-        width: 100%;
-    }
-
+    /* When wishlist is open, hide the reveal card */
     .reveal-stage.wishlist-open .reveal {
-        flex: 0 0 0;
-        width: 0;
-        padding: 0;
-        opacity: 0;
-        overflow: hidden;
-        border: none;
+        display: none;
     }
 
+    /* Show wishlist in place of reveal card */
     .reveal-stage.wishlist-open .wishlist-panel {
         flex: 0 0 100%;
         width: 100%;
+        max-width: 100%;
+        box-sizing: border-box;
         padding: 20px 15px;
+        opacity: 1;
+        border: 1px solid #c8ad78;
     }
 }
