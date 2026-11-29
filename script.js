@@ -1,0 +1,230 @@
+
+const assignments = {
+    "Chanin": "Holly",
+    "Holly": "Tabbie",
+    "Tabbie": "Matt",
+    "Matt": "Ray",
+    "Ray": "Kaitlyn",
+    "Kaitlyn": "Kyle",
+    "Kyle": "Chanin"
+};
+
+const wishlists = {
+    "Chanin": `
+        <ul>
+            <li>Wishlist item 1</li>
+            <li>Wishlist item 2</li>
+            <li>Wishlist item 3</li>
+        </ul>
+    `,
+
+    "Holly": `
+        <ul>
+            <li>Metal deckle edge tearing ruler – $7–$16 for a 2–3 PC set</li>
+            <li>2" Circle punch – approximately $10</li>
+            <li>Tim Holtz Ideaology card file – about $10</li>
+            <li>Tim Holtz Stampers Anonymous mesh alphabet flowers stamp/stencil set – about $16</li>
+            <li>Tim Holtz cling rubber components stamp harlequin – about $7</li>
+            <li>Tim Holtz Distress Foundry Wax (Gilded and/or Sterling) – about $5–$13 each</li>
+        </ul>
+    `,
+
+    "Tabbie": `
+        <ul>
+            <li>Wishlist item 1</li>
+            <li>Wishlist item 2</li>
+            <li>Wishlist item 3</li>
+        </ul>
+    `,
+
+    "Matt": `
+        <ul>
+            <li>Wishlist item 1</li>
+            <li>Wishlist item 2</li>
+            <li>Wishlist item 3</li>
+        </ul>
+    `,
+
+    "Ray": `
+        <ul>
+            <li>Wishlist item 1</li>
+            <li>Wishlist item 2</li>
+            <li>Wishlist item 3</li>
+        </ul>
+    `,
+
+    "Kaitlyn": `
+        <ul>
+            <li>Wishlist item 1</li>
+            <li>Wishlist item 2</li>
+            <li>Wishlist item 3</li>
+        </ul>
+    `,
+
+    "Kyle": `
+        <ul>
+            <li>Wishlist item 1</li>
+            <li>Wishlist item 2</li>
+            <li>Wishlist item 3</li>
+        </ul>
+    `
+};
+
+// Elements
+const nameGrid = document.getElementById("name-grid");
+const nameSelection = document.getElementById("name-selection");
+const envelopeArea = document.getElementById("envelope-area");
+const selectedName = document.getElementById("selected-name");
+const envelopeButton = document.getElementById("envelope-button");
+const reveal = document.getElementById("reveal");
+const recipientName = document.getElementById("recipient-name");
+const backButton = document.getElementById("back-button");
+const homeButton = document.getElementById("home-button");
+const wishlistButton = document.getElementById("wishlist-button");
+const revealStage = document.getElementById("reveal-stage");
+const envelopeInstruction = document.querySelector(".envelope-instruction");
+const wishlistContent = document.getElementById("wishlist-content");
+
+let currentPerson = null;
+
+// Create Name Buttons
+Object.keys(assignments).forEach(name => {
+    const button = document.createElement("button");
+
+    button.classList.add("name-button");
+    button.textContent = name;
+
+    button.addEventListener("click", () => {
+        selectName(name);
+    });
+
+    nameGrid.appendChild(button);
+});
+
+// Select a Family Member
+function selectName(name) {
+    currentPerson = name;
+
+    selectedName.textContent = name;
+    recipientName.textContent = "";
+
+    nameSelection.classList.add("hidden");
+    envelopeArea.classList.remove("hidden");
+
+    envelopeButton.style.display = "block";
+    envelopeButton.classList.remove("open");
+    envelopeButton.disabled = false;
+
+    reveal.classList.add("hidden");
+    revealStage.classList.remove("wishlist-open");
+    envelopeInstruction.classList.remove("hidden");
+}
+
+// Reset Secret Santa
+function resetSecretSanta() {
+    currentPerson = null;
+
+    envelopeArea.classList.add("hidden");
+    nameSelection.classList.remove("hidden");
+
+    // Reset envelope
+    envelopeButton.style.display = "block";
+    envelopeButton.classList.remove("open");
+    envelopeButton.disabled = false;
+
+    // Reset assignment reveal
+    reveal.classList.add("hidden");
+    recipientName.textContent = "";
+    selectedName.textContent = "";
+
+    // Reset wishlist slide
+    revealStage.classList.remove("wishlist-open");
+
+    envelopeInstruction.classList.remove("hidden");
+}
+
+// Open Envelope
+envelopeButton.addEventListener("click", () => {
+    if (!currentPerson) return;
+
+    envelopeButton.classList.add("open");
+    envelopeButton.disabled = true;
+
+    envelopeInstruction.classList.add("hidden");
+
+    setTimeout(() => {
+        envelopeButton.style.display = "none";
+        recipientName.textContent = assignments[currentPerson];
+        reveal.classList.remove("hidden");
+    }, 800);
+});
+
+// Return to Name Selection
+backButton.addEventListener("click", () => {
+    resetSecretSanta();
+});
+
+// Return to Christmas Welcome Page
+homeButton.addEventListener("click", () => {
+    resetSecretSanta();
+    animateScrollTo(0, 2000);
+});
+
+wishlistButton.addEventListener("click", () => {
+    const isOpen = revealStage.classList.contains("wishlist-open");
+
+    if (!isOpen) {
+        const recipient = assignments[currentPerson];
+
+        wishlistContent.innerHTML = wishlists[recipient] || "<p>No wishlist added yet.</p>";
+        revealStage.classList.add("wishlist-open");
+    } else {
+        revealStage.classList.remove("wishlist-open");
+    }
+});
+
+// Custom Smooth Scrolling
+function animateScrollTo(targetY, duration = 2000) {
+    const start = window.scrollY;
+    const distance = targetY - start;
+    const startTime = performance.now();
+
+    function animateScroll(currentTime) {
+        const elapsed = currentTime - startTime;
+        const progress = Math.min(elapsed / duration, 1);
+
+        const easedProgress =
+            0.5 - Math.cos(progress * Math.PI) / 2;
+
+        window.scrollTo(
+            0,
+            start + distance * easedProgress
+        );
+
+        if (progress < 1) {
+            requestAnimationFrame(animateScroll);
+        }
+    }
+
+    requestAnimationFrame(animateScroll);
+}
+
+// Smooth Scrolling for Section Links
+document.querySelectorAll('a[href^="#"]').forEach(link => {
+    link.addEventListener("click", function (event) {
+        const href = this.getAttribute("href");
+
+        if (!href || href === "#") return;
+
+        const target = document.querySelector(href);
+
+        if (target) {
+            event.preventDefault();
+
+            const targetY =
+                target.getBoundingClientRect().top + window.scrollY;
+
+            animateScrollTo(targetY, 2000);
+        }
+    });
+});

@@ -1,0 +1,143 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rudie Secret Santa | Christmas 2026</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Welcome Section -->
+    <section class="welcome-section">
+        <div class="welcome-content">
+            <p class="eyebrow">THE RUDIE FAMILY</p>
+
+            <h1>Welcome</h1>
+
+            <div class="divider"><span>✦</span></div>
+
+            <h2>Merry Christmas</h2>
+
+            <p>
+                2026
+            </p>
+
+            <a href="#family" class="scroll-button">
+                EXPLORE
+                <span>↓</span>
+            </a>
+        </div>
+    </section>
+
+    <!-- Family Photo Section -->
+     <section class="family-section" id="family">
+        <div class="family-content">
+            <p class="eyebrow">CHRISTMAS 2026</p>
+
+            <h2>Celebrating Together</h2>
+
+            <p>
+                
+            </p>
+
+            <img src="family.jpg" alt="The Rudie Family">
+
+            <h3>Click below to start the Christmas magic</h3>
+
+            <a href="#secret-santa" class="section-button">
+                FIND YOUR SECRET SANTA
+            </a>
+        </div>
+    </section>
+
+    <!-- Secret Santa Section -->
+    <section class="secret-section" id="secret-santa">
+        <div class="secret-content">
+
+            <p class="eyebrow">CHRISTMAS 2026</p>
+
+            <h2>Secret Santa</h2>
+
+            <p>
+                The moment has arrived!
+                Select your name to discover who you're gifting this Christmas.
+            </p>
+
+            <div class="divider"><span>✦</span></div>
+
+            <div id="name-selection">
+                <h3>Who are you?</h3>
+                <div class="name-grid" id="name-grid"></div>
+            </div>
+
+            <!-- Envelope Area -->
+            <div id="envelope-area" class="hidden">
+
+                <h3 id="selected-name"></h3>
+
+                <p class="envelope-instruction">
+                    Open the envelope to find out who you got!
+                </p>
+
+            <button class="envelope-button" id="envelope-button"
+                    aria-label="Open your Secret Santa envelope">
+                <img src="envelope.png" alt="Secret Santa envelope">
+            </button>
+
+
+        <div class="reveal-stage" id="reveal-stage">
+
+            <!-- Secret Santa Reveal Card -->
+            <div id="reveal" class="reveal hidden">
+                <p>YOUR SECRET SANTA ASSIGNMENT IS...</p>
+
+                <h2 id="recipient-name"></h2>
+
+                <div class="reveal-divider">✦</div>
+
+                <h3>Shhh... it's a secret!</h3>
+
+                <p class="christmas-message">
+                    Don't tell anyone who you got!
+                </p>
+
+                <button type="button" class="wishlist-button" id="wishlist-button">
+                    OPEN WISHLIST
+                </button>
+
+                <button type="button" class="home-button" id="home-button">
+                    RETURN TO CHRISTMAS HOME
+                </button>
+            </div>
+
+            <!-- Wishlist Card -->
+            <div class="wishlist-panel" id="wishlist-panel">
+                <h2>Wishlist</h2>
+
+                <div class="reveal-divider">✦</div>
+
+                <p id="wishlist-content">
+                    Wishlist details will go here.
+                </p>
+            </div>
+
+        </div>
+
+                <button class="back-button" id="back-button">
+                    ← BACK TO NAMES
+                </button>
+
+            </div>
+
+        </div>
+    </section>
+
+    <footer>
+        <p>THE RUDIE FAMILY · CHRISTMAS 2026</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
