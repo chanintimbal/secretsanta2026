@@ -15,6 +15,7 @@ const wishlists = {
             <li>Jim Croce: Photorgraphs & Memories; His Greatest Hits Vinyl</li>
             <li>Black Nike Socks</li>
             <li>Foldable Underwear Drawer Organizer/Closet Dividers</li>
+            <li>Dungeon Crawler Carl Book</li>
         </ul>
     `,
 
@@ -63,9 +64,8 @@ const wishlists = {
 
     "Kaitlyn": `
         <ul>
-            <li>Wishlist item 1</li>
-            <li>Wishlist item 2</li>
-            <li>Wishlist item 3</li>
+            <li>Cooking Apron</li>
+            <li>Travel pack of hand lotion</li>
         </ul>
     `,
 
