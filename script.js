@@ -12,9 +12,9 @@ const assignments = {
 const wishlists = {
     "Chanin": `
         <ul>
-            <li>Wishlist item 1</li>
-            <li>Wishlist item 2</li>
-            <li>Wishlist item 3</li>
+            <li>Jim Croce: Photorgraphs & Memories; His Greatest Hits Vinyl</li>
+            <li>Black Nike Socks</li>
+            <li>Foldable Underwear Drawer Organizer/Closet Dividers</li>
         </ul>
     `,
 
@@ -31,9 +31,17 @@ const wishlists = {
 
     "Tabbie": `
         <ul>
-            <li>Wishlist item 1</li>
-            <li>Wishlist item 2</li>
-            <li>Wishlist item 3</li>
+            <li>A basic hot glue gun and glue for crafting (it doesn't have to be big or fancy, just reliable and durable lol)</li>
+            <li>Masking fluid for watercolor painting</li>
+            <li>Discraft Brian Allen Supercolor Buzzz Astronaut (found on Amazon)</li>
+            <li>Silly Christmas Cat window clings (static cling)</li>
+            <li>Hand crank rotary cheese grater with different blades</li>
+            <li>Classic checkered slip on Vans (women's 7.5)</li>
+            <li>Women's jean overalls (size: medium, 4-6, or 6)</li>
+            <li>Cozy camping chair with cup holder (double or rocker would be a nice bonus).</li>
+            <li>Stainless steel stock pot (more than 4 quart)</li>
+            <li>Split Fiction Xbox</li>
+            <li>Amazon gift card</li>
         </ul>
     `,
 
