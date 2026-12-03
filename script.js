@@ -56,9 +56,12 @@ const wishlists = {
 
     "Ray": `
         <ul>
-            <li>Wishlist item 1</li>
-            <li>Wishlist item 2</li>
-            <li>Wishlist item 3</li>
+            <li>Ski goggles</li>
+            <li>Lord of the Rings set</li>
+            <li>Paperbacks:</li>
+            <li>Walter Lord author</li>
+            <li>Day of Infamy</li>
+            <li>Incredible Victory</li>
         </ul>
     `,
 
@@ -71,9 +74,10 @@ const wishlists = {
 
     "Kyle": `
         <ul>
-            <li>Wishlist item 1</li>
-            <li>Wishlist item 2</li>
-            <li>Wishlist item 3</li>
+            <li>Scrub Daddy pack - no Mommys please (<a href="https://a.co/d/0hmQwE1Q" target="_blank">Link</a>)</li>
+            <li>Gearwrench feeler gauge (<a href="https://a.co/d/0gJlutwv" target="_blank">Link</a>)</li>
+            <li>Gearwrench 1 - 1/16 Ratchet Wrench (<a href="https://a.co/d/01UaXmzB" target="_blank">Link</a>)</li>
+            <li>Apple iPhone 13 wired headphones (<a href="https://a.co/d/0bycSvHJ" target="_blank">Link</a>)</li>
         </ul>
     `
 };
