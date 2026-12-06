@@ -72,6 +72,9 @@ const wishlists = {
         <ul>
             <li>Cooking Apron</li>
             <li>Travel pack of hand lotion</li>
+            <li>Ninja Blender replacement blades</li>
+            <li>Balsam and Cedar scented candle</li>
+            <li>Bottle opener</li>
         </ul>
     `,
 
