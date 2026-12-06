@@ -48,9 +48,12 @@ const wishlists = {
 
     "Matt": `
         <ul>
-            <li>Wishlist item 1</li>
-            <li>Wishlist item 2</li>
-            <li>Wishlist item 3</li>
+            <li>JBL Charge 6 Bluetooth speaker</li>
+            <li>Darn tough wool socks</li>
+            <li>Wool cap</li>
+            <li>Ravensburger puzzles</li>
+            <li>Aqua digio cologne</li>
+            <li>Will send more when I can!</li>
         </ul>
     `,
 
